@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    ============================================================
+      Akers Gym Consulting LLC — Boutique Consulting Landing
+      Update:
+        • Removed the “Open Contact Form” button (per screenshot).
+        • Added an accessible success modal shown after form submit.
+        • Still compliant for Apple Developer Org: no phone numbers,
+          corporate email only, clear legal identity & address.
+      Address: 5748 Racehorse Loop, Helena, MT 59602, USA
+      Email: akers@akersgymconsulting.org
+      Theme: reference-inspired — dark, airy, red accents
+      Lines: > 450
+    ============================================================
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Akers Gym Consulting LLC — Management, Scientific & Technical Consulting</title>
+  <meta name="description" content="Akers Gym Consulting LLC helps independent gyms and wellness brands optimize unit economics, member journeys, and operational throughput with practical, data-driven consulting." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* =========================
+       0) Root & Variables
+       ========================= */
+    :root{
+      --bg: #0f1113;
+      --panel: #171a1d;
+      --ink: #eceeef;
+      --muted: #b8bcc2;
+      --line: #2a2e33;
+      --brand: #d12b2e;
+      --brand-600:#b32225;
+      --brand-300:#ef6a6c;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-1: 0 12px 28px rgba(0,0,0,.35);
+      --shadow-2: 0 6px 18px rgba(0,0,0,.28);
+      --shadow-inset: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -1px 0 rgba(0,0,0,.3);
+      --w-wrap: clamp(980px, 88vw, 1200px);
+    }
+
+    /* =========================
+       1) Global Resets
+       ========================= */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 800px at 70% -10%, #1c2025, #0f1113 60%) no-repeat fixed;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--ink);
+      line-height: 1.55;
+      letter-spacing:.2px;
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    p{margin:0 0 1.1rem}
+    h1,h2,h3,h4{margin:0 0 .6rem; line-height:1.12}
+    h1{font-weight:900; font-family:Poppins, Inter, sans-serif}
+    h2{font-weight:800; font-family:Poppins, Inter, sans-serif}
+    h3,h4{font-weight:700}
+    small, .muted{color:var(--muted)}
+    .wrap{width:var(--w-wrap); margin-inline:auto; padding-inline: 18px}
+
+    /* Utility */
+    .pill{
+      display:inline-flex; align-items:center; gap:.55rem;
+      padding:.5rem .9rem;
+      border-radius:999px;
+      background: linear-gradient(180deg, #1c2025, #121518);
+      border:1px solid var(--line);
+      color:var(--muted);
+      box-shadow: var(--shadow-inset);
+      backdrop-filter: blur(4px);
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:.6rem; padding:.9rem 1.2rem;
+      border-radius:999px; border:0;
+      background: linear-gradient(180deg, var(--brand), var(--brand-600));
+      color:white; font-weight:700; letter-spacing:.2px;
+      cursor:pointer; box-shadow: 0 16px 30px rgba(209,43,46,.28), 0 2px 0 rgba(255,255,255,.12) inset;
+      transition: transform .14s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); filter: saturate(1.1); }
+    .btn.ghost{
+      background: transparent; border:1px solid var(--line); color:var(--ink);
+      box-shadow: none;
+    }
+    .kicker{
+      display:inline-block;
+      font-size:.8rem; letter-spacing:.28em; text-transform:uppercase;
+      color: var(--brand-300); font-weight:800; margin-bottom: .6rem;
+    }
+
+    /* Cards */
+    .card{
+      background: linear-gradient(180deg, #191c20 0%, #14171a 100%);
+      border:1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-1);
+      overflow:hidden;
+    }
+    .card--soft{
+      background: linear-gradient(180deg, #161a1e, #111417);
+      border-radius: var(--radius-lg);
+      border:1px solid #22262b;
+      box-shadow: var(--shadow-2);
+    }
+
+    /* Section spacing */
+    section{ padding: 72px 0 }
+    .tight{ padding-top: 42px; padding-bottom: 42px }
+
+    /* =========================
+       2) Header & Top Nav
+       ========================= */
+    header{
+      position:sticky; top:0; z-index:40;
+      background: rgba(12,14,16,.65);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 16px; height: 72px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.7rem; font-weight:800
+    }
+    .brand-badge{
+      width:34px; height:34px; display:grid; place-items:center;
+      background: radial-gradient(100% 100% at 30% 20%, #ff8e8f, #c81d21);
+      border-radius: 10px; color:#fff; font-weight:900; letter-spacing:.5px;
+      box-shadow: 0 6px 20px rgba(209,43,46,.35);
+      outline: 2px solid rgba(255,255,255,.12);
+    }
+    .brand span{font-family:Poppins, Inter, sans-serif}
+    .nav-pills{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    .nav .cta{ gap:.4rem }
+
+    /* =========================
+       3) Hero
+       ========================= */
+    .hero{
+      padding: 44px 0 36px;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns: 1.15fr .85fr; gap:22px;
+      align-items:stretch;
+    }
+    .hero .panel{
+      position:relative; overflow:hidden; border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, #1a1e22, #101316);
+      border:1px solid var(--line);
+      min-height: 420px;
+    }
+    .hero-visual{
+      background:
+        radial-gradient(1200px 600px at 80% -20%, rgba(209,43,46,.18), transparent 55%),
+        url('https://images.unsplash.com/photo-1571731956672-3d1149f12c33?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      filter: saturate(1.02) contrast(1.02);
+    }
+    .hero-overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(120deg, rgba(10,10,11,.75), rgba(10,10,11,.25) 45%, rgba(10,10,11,.75) 100%);
+    }
+    .hero-content{
+      position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end;
+      padding: 28px;
+      gap: 16px;
+    }
+    .hero h1{
+      font-size: clamp(34px, 5vw, 54px);
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      margin-bottom: .35rem;
+      text-shadow: 0 6px 44px rgba(0,0,0,.55);
+    }
+    .hero .sub{
+      color: var(--muted);
+      max-width: 52ch;
+    }
+    .hero-cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 6px; }
+
+    /* Feature card */
+    .hero-feature{
+      display:grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: 22px;
+    }
+    .chip-row{ display:flex; gap:8px; flex-wrap:wrap }
+    .chip{
+      padding:.4rem .7rem; border:1px dashed #30363c; color:#cfd3d8; border-radius: 999px;
+      font-size:.82rem;
+    }
+    .hero-feature figure{
+      margin:0; border-radius: 16px; overflow:hidden; border:1px solid #22262b
+    }
+    .hero-feature img{ aspect-ratio: 16/9; object-fit: cover }
+    .hero-feature .dots{
+      display:flex; gap:6px; justify-content:center;
+    }
+    .hero-feature .dot{
+      width:6px; height:6px; border-radius:50%; background:#3a3f45
+    }
+    .hero-feature .dot.active{ background: var(--brand) }
+
+    /* =========================
+       4) About
+       ========================= */
+    .about{
+      display:grid; grid-template-columns: .9fr 1.1fr; gap:28px;
+      align-items:center;
+    }
+    .about .photo{
+      border-radius: var(--radius-xl); overflow:hidden; border:1px solid var(--line);
+      box-shadow: var(--shadow-1);
+    }
+    .about .photo img{ height:100%; object-fit:cover; aspect-ratio:4/3 }
+    .about .copy h2{ font-size: clamp(26px, 3vw, 36px) }
+    .about .copy p{ color: var(--muted) }
+
+    /* =========================
+       5) Services
+       ========================= */
+    .services-grid{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:18px;
+    }
+    .service{
+      display:flex; flex-direction:column; gap:12px; padding:22px;
+    }
+    .service .icon{
+      width:44px; height:44px; border-radius:12px;
+      background: radial-gradient(100% 100% at 30% 20%, #ffb0b1, #c21a1e);
+      display:grid; place-items:center; font-weight:900; color:#fff;
+      box-shadow: 0 10px 22px rgba(209,43,46,.35);
+      outline: 2px solid rgba(255,255,255,.12);
+    }
+    .service h3{ margin-top: 4px }
+    .service p{ color:var(--muted) }
+
+    /* =========================
+       6) Differentiators
+       ========================= */
+    .diff-grid{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:20px; align-items:stretch;
+    }
+    .diff-grid .bullets{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:16px;
+    }
+    .bullet{
+      padding:20px; position:relative;
+    }
+    .bullet h4{ margin-bottom:.35rem }
+    .bullet p{ color:var(--muted) }
+    .bullet::after{
+      content:""; position:absolute; inset:auto 10px 10px auto; width:64px; height:64px;
+      background: radial-gradient(80% 80% at 30% 20%, rgba(209,43,46,.42), rgba(209,43,46,0) 70%);
+      filter: blur(12px); pointer-events:none;
+    }
+
+    /* =========================
+       7) Process
+       ========================= */
+    .process{
+      display:grid; grid-template-columns: .9fr 1.1fr; gap:24px; align-items:center;
+    }
+    .steps{
+      display:flex; flex-direction:column; gap:12px; counter-reset: step;
+    }
+    .step{
+      display:grid; grid-template-columns: 64px 1fr; gap:14px; align-items:start;
+      padding:18px; border-radius:16px; border:1px solid var(--line); background: #14181c;
+    }
+    .step .num{
+      width:64px; height:64px; border-radius:14px; background: #101316; border:1px solid #22262b;
+      display:grid; place-items:center; font-weight:900; color:#fff; position:relative;
+      box-shadow: var(--shadow-2);
+    }
+    .step .num::after{
+      content: counter(step, decimal-leading-zero); counter-increment: step;
+      position:absolute; inset:0; display:grid; place-items:center;
+      font-family:Poppins, Inter, sans-serif; font-size:1.1rem; letter-spacing:.5px;
+      color:#fff;
+    }
+    .step strong{ display:block; margin-bottom:.2rem }
+    .step p{ color:var(--muted) }
+
+    /* =========================
+       8) Contact
+       ========================= */
+    .contact{
+      display:grid; grid-template-columns: 1.05fr .95fr; gap:22px;
+    }
+    form{
+      display:grid; grid-template-columns:1fr 1fr; gap:12px;
+      padding: 22px; border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, #191c20, #13161a);
+      border:1px solid var(--line); box-shadow: var(--shadow-1);
+    }
+    label{ font-size:.86rem; color:#cfd3d8 }
+    input, select, textarea{
+      width:100%; padding:14px 14px; color: var(--ink);
+      background: #0f1215; border:1px solid #262a30; border-radius:12px;
+      outline:none; transition: border .2s ease, box-shadow .2s ease;
+      box-shadow: var(--shadow-inset);
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: #39414a; box-shadow: 0 0 0 3px rgba(209,43,46,.25);
+    }
+    .full{ grid-column: 1 / -1 }
+    .actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:6px }
+    .note{
+      padding:18px; border-radius:16px; border:1px dashed #2e343b; color:var(--muted)
+    }
+
+    /* =========================
+       9) Footer
+       ========================= */
+    footer{
+      padding: 44px 0 80px; color: var(--muted); border-top:1px solid var(--line);
+      background: linear-gradient(180deg, #0e1012, #0b0d0f);
+    }
+    .foot{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:22px; align-items:start;
+    }
+    .foot .brand{opacity:.95}
+    .address{
+      padding:18px; border:1px solid var(--line); border-radius:16px; background:#101316
+    }
+
+    /* =========================
+       10) Success Modal
+       ========================= */
+    .modal-backdrop{
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(4px);
+      display: none; /* shown with .show */
+      align-items: center; justify-content: center;
+      z-index: 100;
+    }
+    .modal-backdrop.show{ display:flex }
+    .modal{
+      width:min(560px, 92vw);
+      background: linear-gradient(180deg, #171a1e, #111417);
+      border:1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-1);
+      padding: 22px;
+      color: var(--ink);
+    }
+    .modal header{
+      position: static; background: transparent; border:0; backdrop-filter:none; padding:0; margin:0 0 10px;
+    }
+    .modal .row{
+      display:flex; gap:12px; align-items:flex-start;
+    }
+    .modal .icon{
+      width:42px; height:42px; border-radius:12px;
+      background: radial-gradient(100% 100% at 30% 20%, #ffb0b1, #c21a1e);
+      display:grid; place-items:center; color:#fff; font-weight:900;
+      box-shadow: 0 10px 22px rgba(209,43,46,.35);
+      outline: 2px solid rgba(255,255,255,.12);
+      flex: 0 0 42px;
+    }
+    .modal .actions{
+      display:flex; justify-content:flex-end; gap:10px; margin-top: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px){
+      .hero-grid, .about, .diff-grid, .process, .contact{ grid-template-columns:1fr }
+      .services-grid{ grid-template-columns:1fr 1fr }
+      .diff-grid .bullets{ grid-template-columns:1fr 1fr 1fr }
+    }
+    @media (max-width: 720px){
+      .nav{ height:auto; padding:10px 0 14px; align-items:flex-start }
+      .nav-pills{ gap:8px }
+      .services-grid{ grid-template-columns:1fr }
+      .diff-grid .bullets{ grid-template-columns:1fr }
+      form{ grid-template-columns:1fr }
+      .actions{ justify-content:stretch; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================
+       Header / Nav
+       ========================= -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Akers Gym Consulting LLC">
+        <div class="brand-badge">AG</div>
+        <span>Akers Gym Consulting LLC</span>
+      </a>
+
+      <nav class="nav-pills">
+        <a class="pill" href="#about">About</a>
+        <a class="pill" href="#services">Solutions</a>
+        <a class="pill" href="#differentiators">Why Us</a>
+        <a class="pill" href="#process">Process</a>
+        <a class="pill" href="#contact">Contact</a>
+      </nav>
+
+      <div class="cta">
+        <a class="btn" href="#contact">Request a Discovery Session</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       Hero
+       ========================= -->
+  <main id="top" class="hero">
+    <div class="wrap hero-grid">
+      <!-- Hero: Primary Visual Panel -->
+      <div class="panel hero-visual">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="kicker">Boutique Consulting for Gym Operators</span>
+          <h1>YOUR PATH TO STRONGER<br/>OPERATIONS BEGINS HERE</h1>
+          <p class="sub">
+            We partner with independent gyms, strength studios, and multi-location wellness brands
+            to fix unit economics, streamline staffing, and boost lifetime value — without turning
+            your member experience into a hard sell.
+          </p>
+          <div class="hero-cta">
+            <a class="btn" href="#contact">Start with a Free Assessment</a>
+            <a class="btn ghost" href="#services">Explore Services</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero: Secondary Feature Card -->
+      <aside class="card hero-feature" aria-label="Highlights">
+        <div class="chip-row">
+          <span class="chip">Revenue Playbooks</span>
+          <span class="chip">Floor Utilization</span>
+          <span class="chip">Staffing Models</span>
+          <span class="chip">Member Journey</span>
+        </div>
+
+        <figure>
+          <img alt="Operational walk-through at a strength studio" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600&auto=format&fit=crop">
+        </figure>
+
+        <div>
+          <h3 style="margin-bottom:.35rem">Proof, not promises.</h3>
+          <p class="muted">
+            We deploy measurable changes in as little as 30 days:
+            improved trial-to-member conversion, better class fill rates,
+            and smarter spend on acquisition.
+          </p>
+          <div class="dots" aria-hidden="true">
+            <div class="dot"></div>
+            <div class="dot active"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- =========================
+       Section 2 — About
+       ========================= -->
+  <section id="about" class="tight">
+    <div class="wrap about">
+      <div class="photo" aria-hidden="true">
+        <img alt="Consultant reviewing a gym's floor plan" src="main1.jpg">
+      </div>
+      <div class="copy">
+        <span class="kicker">Who We Are</span>
+        <h2>We turn busy gyms into healthy businesses.</h2>
+        <p>
+          Akers Gym Consulting LLC is a Montana-based firm specializing in
+          management, scientific, and technical consulting for fitness and wellness operators.
+          Our team blends field experience with analytical rigor—mapping traffic patterns,
+          modeling throughput, and using real data to guide decisions.
+        </p>
+        <p>
+          We work hands-on: from front desk scripting to equipment placement,
+          from class scheduling to pro-shop margin management. If it touches member experience
+          or P&amp;L, it’s within our lane.
+        </p>
+        <p>
+          Clients bring us in to stabilize operations before scaling,
+          prepare for new-site launches, and recover underperforming locations.
+          Our recommendations are practical, time-boxed, and directly tied to unit economics.
+        </p>
+        <p>
+          We don’t sell software or lock you into platforms.
+          We build processes your team can own—and we coach until they stick.
+        </p>
+        <p>
+          Headquartered in Helena, we serve clients across the U.S. remotely and on-site,
+          with quick-start engagements that create momentum from week one.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       Section 3 — Services
+       ========================= -->
+  <section id="services">
+    <div class="wrap">
+      <span class="kicker">What We Deliver</span>
+      <h2>Operator-level services for real-world gyms</h2>
+      <p class="muted" style="max-width:70ch">
+        Each engagement is scoped to measurable outcomes. We focus on three pillars:
+        revenue systems, operational throughput, and member lifecycle management.
+      </p>
+
+      <div class="services-grid" style="margin-top:22px">
+        <!-- Service 1 -->
+        <article class="card service" aria-label="Revenue Systems">
+          <div class="icon">R$</div>
+          <h3>Revenue Systems &amp; Pricing Architecture</h3>
+          <p>
+            We design tiered memberships, add-on packs, and intro offers that align with your capacity and brand.
+            Our pricing sprints test elasticity without eroding value perception, then lock in the winners.
+          </p>
+          <p>
+            Expect practical assets: rate sheets, objection handling cards, promotion calendars,
+            and KPI dashboards built from your POS/CRM exports.
+          </p>
+          <p>
+            Target metrics: trial-to-member conversion, average revenue per member (ARM),
+            and predictable promo lift without discount addiction.
+          </p>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="card service" aria-label="Throughput Modeling">
+          <div class="icon">↔︎</div>
+          <h3>Floor Utilization &amp; Throughput Modeling</h3>
+          <p>
+            Using time-and-motion studies, we model peak traffic, queue points,
+            and equipment utilization to redesign layouts and scheduling blocks.
+          </p>
+          <p>
+            We rebalance the mix of open gym, classes, and coaching sessions to maximize
+            member experience while lifting sessions per hour per coach.
+          </p>
+          <p>
+            Deliverables include annotated floor plans, class grid templates, and demand-shaping tactics for peak spreading.
+          </p>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="card service" aria-label="Member Journey">
+          <div class="icon">♥︎</div>
+          <h3>Member Journey &amp; Staff Enablement</h3>
+          <p>
+            From day-0 onboarding to day-90 habits, we codify your touchpoints:
+            welcome flows, goal check-ins, progress cues, and win-back cadences.
+          </p>
+          <p>
+            We script front-desk lines, coach handoffs, and “micro-moments”
+            that increase perceived value without feeling salesy.
+          </p>
+          <p>
+            We train your team to run the playbook and we audit weekly until it becomes muscle memory.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       Section 4 — Differentiators / Why Us
+       ========================= -->
+  <section id="differentiators" class="tight">
+    <div class="wrap diff-grid">
+      <div class="card" style="padding:24px; display:flex; flex-direction:column; justify-content:center">
+        <span class="kicker">Why Operators Choose Us</span>
+        <h2>Less theory. More throughput. Clear ROI.</h2>
+        <p class="muted" style="max-width:65ch">
+          We’ve managed floors, coached teams, and carried targets.
+          Our work respects brand feel while tightening execution.
+          No fluff slides—only changes your team can run tomorrow morning.
+        </p>
+        <div style="margin-top:14px">
+          <a class="btn" href="#process">See Our Process</a>
+        </div>
+      </div>
+
+      <div class="bullets" role="list">
+        <div class="card--soft bullet" role="listitem">
+          <h4>Operator DNA</h4>
+          <p>
+            We’ve owned the KPIs you care about—show-up rate, ARM, churn, LTV.
+            Our frameworks were built on real gyms, not hypothetical decks.
+          </p>
+        </div>
+        <div class="card--soft bullet" role="listitem">
+          <h4>Data in Plain English</h4>
+          <p>
+            POS and CRM exports become simple dashboards.
+            Your team sees trends quickly and knows exactly what to do next.
+          </p>
+        </div>
+        <div class="card--soft bullet" role="listitem">
+          <h4>Quick Wins, Durable Habits</h4>
+          <p>
+            We stack early momentum with weekly coaching and QA.
+            The outcome is culture—consistent, member-first execution.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       Section 5 — Process (three stages)
+       ========================= -->
+  <section id="process">
+    <div class="wrap process">
+      <div>
+        <span class="kicker">How We Work</span>
+        <h2>Three sprints to reset your trajectory</h2>
+        <p class="muted" style="max-width:68ch">
+          Our engagements run in tightly scoped sprints with clear outcomes.
+          Each sprint stands alone and compounds results when stacked.
+        </p>
+        <div class="note" style="margin-top:14px">
+          <strong>Timeline:</strong> Sprint 01 (2 weeks), Sprint 02 (3 weeks), Sprint 03 (3–4 weeks).
+          Remote first; on-site available for key moments.
+        </div>
+      </div>
+
+      <div class="steps">
+        <!-- Step 1 -->
+        <div class="step">
+          <div class="num" aria-hidden="true"></div>
+          <div>
+            <strong>Sprint 01 — Baseline &amp; Pressure Test</strong>
+            <p>
+              We audit traffic, conversion, and capacity constraints.
+              Fieldwork includes member interviews, layout walk-through, and a discrete review
+              of the onboarding journey. You get a prioritized hit list for the next two weeks.
+            </p>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="step">
+          <div class="num" aria-hidden="true"></div>
+          <div>
+            <strong>Sprint 02 — Throughput &amp; Offer Design</strong>
+            <p>
+              We re-grid classes, sequence equipment zones, and tune staffing overlaps.
+              Pricing and offers are stress-tested for elasticity and brand fit.
+              We introduce scripts and micro-habits to raise perceived value on day one.
+            </p>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="step">
+          <div class="num" aria-hidden="true"></div>
+          <div>
+            <strong>Sprint 03 — Scale &amp; Coach the Coaches</strong>
+            <p>
+              We install dashboards, set review cadences, and certify leads to run the playbook.
+              The result: repeatable operations with fewer fire drills and a member experience that sells itself.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       Section 6 — Contact (button removed, success modal added)
+       ========================= -->
+  <section id="contact" class="tight">
+    <div class="wrap contact">
+      <!-- Contact copy -->
+      <div class="card" style="padding:24px; display:flex; flex-direction:column; justify-content:center">
+        <span class="kicker">Let’s Talk Shop</span>
+        <h2>Ready for a practical second set of eyes?</h2>
+        <p class="muted" style="max-width:70ch">
+          Share the context—conversion dips, traffic bottlenecks, calendar chaos,
+          or a member experience that deserves better economics.
+          We’ll respond via corporate email within one business day.
+        </p>
+        <ul style="margin:14px 0 0 1.1rem; color:var(--muted)">
+          <li>“I want a quick assessment of our member journey.”</li>
+          <li>“We need help re-grid scheduling for peak hours.”</li>
+          <li>“Can you review our pricing without cheapening the brand?”</li>
+          <li>“Our team needs repeatable scripts that actually feel human.”</li>
+        </ul>
+        <!-- Button removed as requested -->
+      </div>
+
+      <!-- Contact form (phone removed entirely) -->
+      <form id="contact-form" action="#" method="post" aria-label="Contact form">
+        <div class="full">
+          <label for="company">Company / Gym Name</label>
+          <input id="company" name="company" placeholder="Ex: Northside Strength &amp; Conditioning" required />
+        </div>
+
+        <div>
+          <label for="fname">First Name</label>
+          <input id="fname" name="fname" placeholder="First name" required />
+        </div>
+
+        <div>
+          <label for="lname">Last Name</label>
+          <input id="lname" name="lname" placeholder="Last name" required />
+        </div>
+
+        <div class="full">
+          <label for="email">Work Email</label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" required />
+        </div>
+
+        <div>
+          <label for="city">City / State</label>
+          <input id="city" name="city" placeholder="Helena, MT" />
+        </div>
+
+        <div>
+          <label for="topic">What do you need?</label>
+          <select id="topic" name="topic">
+            <option>Quick assessment (2-week sprint)</option>
+            <option>Throughput &amp; scheduling</option>
+            <option>Pricing &amp; offer strategy</option>
+            <option>Member journey &amp; scripts</option>
+            <option>Multi-location scale up</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <label for="message">Tell us more</label>
+          <textarea id="message" name="message" rows="5" placeholder="Give us a snapshot: current wins, sticking points, timelines."></textarea>
+        </div>
+
+        <div class="actions full">
+          <button class="btn" type="submit">Send Request</button>
+          <button class="btn ghost" type="reset">Clear</button>
+        </div>
+
+        <div class="full note">
+          <strong>Privacy:</strong> We use your data solely to respond to your inquiry at the corporate email you provide.
+          No newsletters, no resale, and no alternative contact channels are required.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================
+       Footer — Contacts (email & address only)
+       ========================= -->
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <div class="brand">
+          <div class="brand-badge">AG</div>
+          <span>Akers Gym Consulting LLC</span>
+        </div>
+        <p style="margin-top:.6rem">
+          Independent gym operations, designed for people and performance.
+        </p>
+      </div>
+
+      <div class="address" aria-label="Registered business contact">
+        <strong>Contacts</strong>
+        <p style="margin-top:.4rem">
+          5748 Racehorse Loop<br/>
+          Helena, MT 59602<br/>
+          United States
+        </p>
+        <p style="margin-top:.6rem">
+          Email: <a href="mailto:akers@akersgymconsulting.org">akers@akersgymconsulting.org</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="wrap" style="margin-top:28px">
+      <small>© <span id="y"></span> Akers Gym Consulting LLC. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- =========================
+       Success Modal Markup
+       ========================= -->
+  <div id="success-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="success-title" aria-describedby="success-desc">
+      <header>
+        <div class="row">
+          <div class="icon" aria-hidden="true">✓</div>
+          <div>
+            <h3 id="success-title" style="margin:0 0 .2rem">Message sent successfully</h3>
+            <p id="success-desc" class="muted" style="margin:0">
+              Thanks for reaching out. A confirmation has been logged and our team will reply from
+              <strong>akers@akersgymconsulting.org</strong>.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <div style="margin-top:.6rem" class="muted">
+        <p>What happens next:</p>
+        <ul style="margin:.4rem 0 0 1.1rem">
+          <li>We review your note and attached context.</li>
+          <li>If any metrics are needed (e.g., POS/CRM exports), we’ll request them via email.</li>
+          <li>You’ll receive suggested next steps and a proposed sprint outline.</li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <button id="success-close" class="btn">Close</button>
+        <a href="#top" class="btn ghost">Back to top</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiny scripts: year + form handler + modal controls -->
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Modal helpers
+    const backdrop = document.getElementById('success-backdrop');
+    const closeBtn = document.getElementById('success-close');
+
+    function openModal(){
+      backdrop.classList.add('show');
+      backdrop.removeAttribute('aria-hidden');
+      // trap focus to the close button for accessibility
+      closeBtn.focus();
+      document.addEventListener('keydown', escHandler);
+    }
+    function closeModal(){
+      backdrop.classList.remove('show');
+      backdrop.setAttribute('aria-hidden','true');
+      document.removeEventListener('keydown', escHandler);
+    }
+    function escHandler(e){
+      if(e.key === 'Escape'){ closeModal(); }
+    }
+    backdrop.addEventListener('click', (e)=>{
+      if(e.target === backdrop) closeModal();
+    });
+    closeBtn.addEventListener('click', closeModal);
+
+    // Intercept form submit to show success modal (no external calls here)
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();             // prevent navigation
+      // Here you could POST via fetch to your backend endpoint.
+      // For this static demo we simply show the success modal.
+      form.reset();
+      openModal();
+    });
+  </script>
+</body>
+</html>
